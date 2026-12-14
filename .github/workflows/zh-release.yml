@@ -69,10 +69,6 @@ jobs:
         with:
           dotnet-version: '10.0.x'
 
-      - name: 配置 MSBuild
-        if: steps.ver.outputs.skip != 'true'
-        uses: microsoft/setup-msbuild@v2
-
       - name: 安装 Python
         if: steps.ver.outputs.skip != 'true'
         uses: actions/setup-python@v6
@@ -130,7 +126,7 @@ jobs:
           Copy-Item "LICENSE", "THIRD-PARTY-LICENSES.md" -Destination $dest
 
           # 中文版说明与词典（开源合规 + 便于用户查阅）
-          Copy-Item "zh-CN/README.md" -Destination "$dest/中文版说明.md" -Force
+          Copy-Item "zh-CN/README.md" -Destination "$dest/README-zh-CN.md" -Force
 
           $zip = "dist/DisplayProfileManager-$v-x64-zh-CN-Portable.zip"
           Compress-Archive -Path "$dest/*" -DestinationPath $zip -Force
