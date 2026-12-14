@@ -2,7 +2,10 @@
 # -*- coding: utf-8 -*-
 """Pre-build sanity checks for the zh-CN localization layer."""
 import json
+import sys
 from pathlib import Path
+
+sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = Path(__file__).resolve().parents[2]
 DICT = ROOT / "zh-CN" / "strings.json"
