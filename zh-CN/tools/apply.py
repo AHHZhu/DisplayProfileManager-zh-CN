@@ -57,6 +57,11 @@ FORCE_CS = {
     "DisplayProfileManager/UI/Tray/TrayIcon.cs": {
         '"Display Profile Manager - "': '"显示配置管理器 - "',
     },
+    "DisplayProfileManager/UI/Windows/SettingsWindow.xaml.cs": {
+        # "查看版本" link must open the zh-CN releases, not the English upstream
+        "https://github.com/exytral/DisplayProfileManager/releases":
+            "https://github.com/AHHZhu/DisplayProfileManager-zh-CN/releases",
+    },
 }
 
 # Files where C# string literals are UI-facing. Everything else is skipped
