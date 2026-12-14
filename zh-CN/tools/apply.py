@@ -62,6 +62,15 @@ FORCE_CS = {
         "https://github.com/exytral/DisplayProfileManager/releases":
             "https://github.com/AHHZhu/DisplayProfileManager-zh-CN/releases",
     },
+    "DisplayProfileManager/Profiles/ProfileDraftFactory.cs": {
+        # Description of the auto-created profile; the NAME "Default" is
+        # deliberately NOT translated (it is a persisted profile identifier).
+        '"Default system profile created automatically"':
+            '"自动创建的默认系统配置"',
+    },
+    "DisplayProfileManager/UI/ViewModels/ProfileViewModel.cs": {
+        '"display" : "displays"': '"个显示器" : "个显示器"',
+    },
 }
 
 # Files where C# string literals are UI-facing. Everything else is skipped
