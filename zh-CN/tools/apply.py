@@ -46,6 +46,19 @@ UPDATE_OLD = "exytral/DisplayProfileManager"
 UPDATE_NEW = "AHHZhu/DisplayProfileManager-zh-CN"
 UPDATE_FILE = SRC / "Integration" / "GitHubUpdateChecker.cs"
 
+# Exact, whole-file replacements that the UI-context filter cannot reach but
+# MUST be localized for functional correctness:
+#   - window title used by FindWindow must match the translated XAML Title
+#   - tray tooltip prefix shown to the user
+FORCE_CS = {
+    "DisplayProfileManager/Application/SingleInstanceCoordinator.cs": {
+        '"Display Profile Manager"': '"显示配置管理器"',
+    },
+    "DisplayProfileManager/UI/Tray/TrayIcon.cs": {
+        '"Display Profile Manager - "': '"显示配置管理器 - "',
+    },
+}
+
 # Files where C# string literals are UI-facing. Everything else is skipped
 # entirely, so internal tokens elsewhere can never be touched.
 CS_ALLOW = (
@@ -140,6 +153,26 @@ def main():
             total += n
             files_changed += 1
             print(f"C#   {n:3d}  {rel}")
+            if not VERIFY:
+                write(path, new, bom)
+
+    # Forced exact replacements (functional correctness, outside UI filter)
+    for rel, pairs in FORCE_CS.items():
+        path = ROOT / rel
+        if not path.exists():
+            continue
+        text, bom = read(path)
+        new = text
+        n = 0
+        for old, new_val in pairs.items():
+            c = new.count(old)
+            if c:
+                new = new.replace(old, new_val)
+                n += c
+        if n:
+            total += n
+            files_changed += 1
+            print(f"FORCE {n:3d}  {rel}")
             if not VERIFY:
                 write(path, new, bom)
 
