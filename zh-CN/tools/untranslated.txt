@@ -1,0 +1,173 @@
+(community requests: audio switching by @Catriks; hotkeys by @anodynos; monitor disable/enable by @xtrilla)
+(community requests: custom profile icons by @ffgtthr)
+2B84C20E-AD23-4DDF-93DB-05FFBD7EFCA5
+Abort the profile application if display configuration fails
+Add profile switcher to desktop right-click menu
+Adds a Display Profiles submenu to the Windows desktop context menu. Works even when the app is not running.
+Administrator approval was canceled. Auto-start mode was not changed.
+Administrator approval was canceled. The requested auto-start change was not completed.
+Administrator approval was canceled. The requested tray-at-start change was not completed.
+Advanced Color state unavailable - display prefill deferred
+App Startup
+Arguments
+Audio
+Audio (Disabled)
+Auto-start
+Background color set
+Background color shown around the picture
+Break Clone
+Capture the current wallpaper now
+Capture the current wallpaper when saving, and restore it when this profile is applied
+Check for new versions on startup
+Choose slideshow folder
+Choose the folder the slideshow draws from
+Clear
+Clear hotkey
+Clone
+Clone Display
+Clone Group
+Closing the Application:
+Color
+Color shown behind the picture in Fit and Center, and used for Solid Color mode
+Configured Hotkeys
+Create
+DISABLED CLONE GROUP
+DISABLED MONITOR
+DPI
+DPM-CS
+Delete the selected imported theme
+Delete theme
+Desktop context menu
+Desktop context menu unavailable
+Details
+Disabled
+Display Recovery
+Displays
+Enable
+Enable Quick Switch profile switcher overlay
+Enabled
+Error capturing wallpaper
+Error capturing wallpaper — profile saved without it
+Error checking admin status
+Error loading displays
+Error refreshing
+Error refreshing audio devices
+Exit the application completely
+Failed to duplicate profile. Please try again.
+Failed to update tray tooltip
+File
+Fitment
+Folder
+GetStatus failed
+Global Hotkey
+Global hotkey disabled
+Global hotkey enabled
+HDR Color
+Hotkey recorder. Focus to record a shortcut.
+Hotkey:
+How often the slideshow advances
+How the picture is scaled. Windows applies one Fitment to the whole desktop.
+IPC input exceeds the message size limit.
+Icon
+Icon cleared
+Import
+Import Profile Icon
+Import Script
+Import a .ico file
+Import a .xaml theme file
+Import a script file
+Import failed
+Import theme
+Importing icon...
+Input
+Input device disabled
+Input device enabled
+Integration
+Interval
+Keeps a managed Start Menu shortcut for each profile. Shortcuts continue to work after profile renames.
+Load
+Load display settings from current desktop state
+Loading current display settings...
+Manage Start Menu profile shortcuts
+Mark all scripts for deletion
+Mouse position
+Name*
+No display settings configured. Click 'Load' to auto-populate from current desktop configuration.
+No enabled displays in this saved layout
+No icon
+No icons available. Click 'Import' to add an icon.
+No other displays available to clone with.
+No scripts linked to this profile. Click 'Import' to add a script.
+Not Applied
+On: abort at the failure, leaving later stages unapplied. Off: continue with later stages and report the failure; the profile may be partially applied.
+On: restore the selected display state after an aborted application. Off: leave the displays as the failure left them. Requires Abort.
+Open Display Profile Manager
+Opened data folder
+Opens a profile switcher overlay with the configured global hotkey.
+Order
+Original Project
+Output
+Output device disabled
+Output device enabled
+PR #1
+PR #14
+PR #17
+PR #23
+PR #8
+Pick
+Play the slideshow in random order
+Primary
+PrimaryTextBrush
+Profile
+Profile hotkeys are configured in the Profile Editor. Configured shortcuts reserve their key combinations even while disabled.
+Profile saved, but failed to update default profile
+Quick Launch (One-time admin for setup)
+Quick Launch setup
+Quick Switch
+Quick Switch hotkey
+Reads the latest release number from GitHub. Nothing is downloaded or installed.
+Reapplies the previous profile in full, including its scripts, audio, and wallpaper. Its saved settings may have changed since it was last applied.
+Reapply the previous profile
+Recording shortcut. Press shortcut. Escape cancels.
+Recording shortcut…
+Refreshed
+Resolution
+Restore the pre-apply display snapshot
+Restores the display configuration captured before the application. It affects displays only; audio, wallpaper, scripts, and other profile stages are not rerun, and no profile is marked active afterward.
+Revert to no icon
+Rollback after an aborted display application
+Rotation
+Run this script when the profile is applied
+SDR Color
+Saved layout preview unavailable
+Script import
+Scripts
+Scripts (Disabled)
+Scripts disabled
+Scripts enabled
+Select a playback device...
+Select a recording device...
+Shortcut captured. Saving shortcut.
+Shortcut recording unavailable.
+Shuffle
+Slideshow ownership status is unavailable while leaving Slideshow
+Source
+Start Menu profile shortcuts
+TaskbarCreated
+That file could not be imported as a theme. It must be a ResourceDictionary containing the required brush keys.
+This color profile is no longer installed on this system
+This hotkey is already configured for another action. Choose a different key combination.
+Use active monitor
+Uses Windows Task Scheduler. Faster/higher priority startup.
+Version:
+WCG: On
+Wallpaper
+Wallpaper apply aborted before mutation: Slideshow ownership status could not be established
+When “Use active monitor” is off, Quick Switch opens on the primary monitor.
+Window focus
+Windows will prompt for elevation to create the scheduled task.
+
+Continue?
+⚠ Already assigned to Quick Switch
+⚠ Already assigned to a profile
+⚠ Could not save shortcut

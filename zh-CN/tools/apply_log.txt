@@ -1,0 +1,20 @@
+XAML   1  DisplayProfileManager\UI\Controls\HotkeyEditorControl.xaml
+XAML   8  DisplayProfileManager\UI\Windows\CloseConfirmationDialog.xaml
+XAML  17  DisplayProfileManager\UI\Windows\MainWindow.xaml
+XAML   1  DisplayProfileManager\UI\Windows\MonitorIdentifyWindow.xaml
+XAML  65  DisplayProfileManager\UI\Windows\ProfileEditWindow.xaml
+XAML   3  DisplayProfileManager\UI\Windows\QuickSwitchOverlayWindow.xaml
+XAML  64  DisplayProfileManager\UI\Windows\SettingsWindow.xaml
+C#     1  DisplayProfileManager/App.xaml.cs
+C#     5  DisplayProfileManager/Displays/Models/DisplaySetting.cs
+C#     1  DisplayProfileManager/Integration/NamedPipeIpcTransport.cs
+C#    27  DisplayProfileManager/UI/Controls/DisplaySettingControl.cs
+C#     6  DisplayProfileManager/UI/Controls/HotkeyEditorControl.xaml.cs
+C#     2  DisplayProfileManager/UI/Controls/SavedLayoutPreviewControl.xaml.cs
+C#     1  DisplayProfileManager/UI/Tray/TrayIcon.cs
+C#    36  DisplayProfileManager/UI/Windows/MainWindow.xaml.cs
+C#    54  DisplayProfileManager/UI/Windows/ProfileEditWindow.xaml.cs
+C#    27  DisplayProfileManager/UI/Windows/SettingsWindow.xaml.cs
+URL    2  GitHubUpdateChecker.cs
+
+APPLIED: 321 replacements across 18 files
