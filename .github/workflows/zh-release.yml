@@ -69,6 +69,10 @@ jobs:
         with:
           dotnet-version: '10.0.x'
 
+      - name: 配置 MSBuild
+        if: steps.ver.outputs.skip != 'true'
+        uses: microsoft/setup-msbuild@v2
+
       - name: 安装 Python
         if: steps.ver.outputs.skip != 'true'
         uses: actions/setup-python@v6
