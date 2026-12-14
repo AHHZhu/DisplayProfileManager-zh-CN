@@ -1,0 +1,157 @@
+name: 中文版自动发布
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: '上游版本号（如 2.3.3），留空则取上游最新 Release'
+        required: false
+        type: string
+      force:
+        description: '已存在同版本时仍重新构建'
+        type: boolean
+        default: false
+  schedule:
+    - cron: '0 4 * * *'
+
+permissions:
+  contents: write
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  zh-build:
+    runs-on: windows-latest
+    steps:
+      - name: 检出中文版仓库
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 解析目标版本并检查是否已发布
+        id: ver
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          INPUT="${{ inputs.version }}"
+          if [ -n "$INPUT" ]; then
+            V="$INPUT"
+          else
+            V=$(gh api repos/exytral/DisplayProfileManager/releases/latest --jq .tag_name)
+          fi
+          V="${V#v}"
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          if [ "${{ inputs.force }}" = "true" ]; then
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          elif gh api "repos/${{ github.repository }}/releases/tags/${V}-zh" >/dev/null 2>&1; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "已存在 ${V}-zh，跳过构建"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 同步上游源码
+        if: steps.ver.outputs.skip != 'true'
+        shell: bash
+        run: |
+          set -e
+          git remote add upstream https://github.com/exytral/DisplayProfileManager.git 2>/dev/null || true
+          git fetch upstream main --depth=1
+          git merge upstream/main --no-edit -m "chore: sync upstream"
+
+      - name: 安装 .NET 10
+        if: steps.ver.outputs.skip != 'true'
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: 安装 Python
+        if: steps.ver.outputs.skip != 'true'
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+
+      - name: 验证翻译字典
+        if: steps.ver.outputs.skip != 'true'
+        shell: bash
+        run: |
+          python zh-CN/tools/check.py
+
+      - name: 应用中文补丁
+        if: steps.ver.outputs.skip != 'true'
+        shell: bash
+        run: |
+          python zh-CN/tools/apply.py
+
+      - name: 还原依赖
+        if: steps.ver.outputs.skip != 'true'
+        run: dotnet restore DisplayProfileManager.sln
+
+      - name: 编译 x64
+        if: steps.ver.outputs.skip != 'true'
+        run: >
+          msbuild DisplayProfileManager/DisplayProfileManager.csproj
+          /restore
+          /p:Configuration=Release
+          /p:Platform=x64
+          /p:RuntimeIdentifier=win-x64
+          /p:SelfContained=false
+          /p:SolutionDir="${{ github.workspace }}\"
+
+      - name: 打包便携版
+        if: steps.ver.outputs.skip != 'true'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $v = "${{ steps.ver.outputs.version }}"
+          $src = "DisplayProfileManager/bin/x64/Release"
+          $dest = "dist/portable"
+          $exclude = @('*.pdb', '*.xml', '*.tmp', '*.log', '*.exp', '*.lib')
+
+          New-Item -ItemType Directory -Force -Path $dest | Out-Null
+          Get-ChildItem -Path $src -File | Where-Object {
+            $name = $_.Name
+            -not ($exclude | Where-Object { $name -like $_ })
+          } | Copy-Item -Destination $dest
+
+          $runtimes = Join-Path $src 'runtimes'
+          if (Test-Path $runtimes) {
+            Copy-Item -Path $runtimes -Destination $dest -Recurse -Force
+          }
+
+          Copy-Item "LICENSE", "THIRD-PARTY-LICENSES.md" -Destination $dest
+
+          # 中文版说明与词典（开源合规 + 便于用户查阅）
+          Copy-Item "zh-CN/README.md" -Destination "$dest/中文版说明.md" -Force
+
+          $zip = "dist/DisplayProfileManager-$v-x64-zh-CN-Portable.zip"
+          Compress-Archive -Path "$dest/*" -DestinationPath $zip -Force
+          if (-not (Test-Path $zip)) { throw "打包失败：$zip" }
+          Write-Host "已生成 $zip"
+
+      - name: 发布中文版 Release
+        if: steps.ver.outputs.skip != 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.ver.outputs.version }}-zh
+          name: "显示配置管理器 中文版 ${{ steps.ver.outputs.version }}"
+          body: |
+            ## 显示配置管理器 · 中文版 ${{ steps.ver.outputs.version }}
+
+            基于上游 [exytral/DisplayProfileManager](https://github.com/exytral/DisplayProfileManager) `${{ steps.ver.outputs.version }}` 构建，界面已完整汉化。
+
+            ### 为什么不会被更新冲掉
+            - 本仓库的更新检查已指向本中文版仓库。
+            - 上游发布新版本后，本仓库自动同步源码、重新汉化并发布 `${{ steps.ver.outputs.version }}-zh` 版本。
+            - 只需从本仓库更新，界面始终保持中文。
+
+            ### 下载
+            - `DisplayProfileManager-${{ steps.ver.outputs.version }}-x64-zh-CN-Portable.zip`（x64 便携版，解压即用）
+
+            ### 翻译
+            翻译词典见 `zh-CN/strings.json`。发现未翻译或翻译不当的文本，欢迎提交 Issue 或 PR。
+          files: dist/*.zip
+          make_latest: true
